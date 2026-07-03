@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "solicitud": {
+      "title": "Solicitud de ayuda",
+      "description": "Una solicitud de ayuda de un vecino.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "calle": { "type": "string" },
+        "desc": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "calle", "desc", "createdAt"]
+    },
+    "offer": {
+      "title": "Ofrecimiento de ayuda",
+      "description": "Un ofrecimiento de ayuda.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "message", "createdAt"]
+    },
+    "Evento": {
+      "title": "Evento",
+      "description": "Un evento en el calendario vecinal",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["title", "date", "userId"]
+    }
+  },
+  "firestore": {
+    "/solicitudes/{solicitudId}": {
+      "schema": "solicitud",
+      "description": "Colección de solicitudes de ayuda."
+    },
+    "/solicitudes/{solicitudId}/offers/{offerId}": {
+      "schema": "offer",
+      "description": "Colección de ofrecimientos de ayuda."
+    },
+    "/eventos/{eventoId}": {
+      "schema": "Evento",
+      "description": "Colección de eventos del calendario"
+    }
+  }
+}

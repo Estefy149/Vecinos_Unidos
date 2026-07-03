@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  name          String
+  photoUrl      String?
+  address       String?
+  neighborhood  String?
+  city          String?
+  bio           String?
+  phone         String?
+  helpOffered   String[]
+  helpNeeded    String[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  requests      Request[]
+}
+
+model Request {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  category    String
+  urgency     String
+  location    String
+  status      String   @default("PENDING")
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

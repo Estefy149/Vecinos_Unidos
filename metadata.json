@@ -1,0 +1,6 @@
+{
+  "name": "Vecinos Unidos",
+  "description": "Plataforma de ayuda vecinal para fortalecer la solidaridad comunitaria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
